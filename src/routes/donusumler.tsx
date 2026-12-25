@@ -4,6 +4,8 @@ import transform2 from "@/assets/transformations/transform-2.jpg.asset.json";
 import transform3 from "@/assets/transformations/transform-3.jpg.asset.json";
 import transform4 from "@/assets/transformations/transform-4.jpg.asset.json";
 import transform5 from "@/assets/transformations/transform-5.jpg.asset.json";
+import transform6Before from "@/assets/transformations/transform-6-before.jpg.asset.json";
+import transform6After from "@/assets/transformations/transform-6-after.jpg.asset.json";
 
 const WA_URL =
   "https://wa.me/905061511150?text=Merhaba%2C%20ücretsiz%2030%20dakikalık%20deneme%20dersi%20hakkında%20bilgi%20almak%20istiyorum.";
@@ -35,11 +37,21 @@ type Item = {
   name: string;
   duration: string;
   result: string;
-  image: string;
+  image?: string;
+  beforeImage?: string;
+  afterImage?: string;
   note?: string;
 };
 
 const items: Item[] = [
+  {
+    name: "Kadın Danışan",
+    duration: "8 hafta",
+    result: "-10 kg",
+    beforeImage: transform6Before.url,
+    afterImage: transform6After.url,
+    note: "2 ayda 10 kilo. Disiplin ve doğru programla gerçek sonuçlar.",
+  },
   {
     name: "Mert A.",
     duration: "12 hafta",
@@ -115,14 +127,43 @@ function Transformations() {
                 <div className="eyebrow text-gold-bright">{it.result}</div>
               </div>
 
-              <div className="overflow-hidden border border-border">
-                <img
-                  src={it.image}
-                  alt={`${it.name} önce ve sonra fotoğrafı`}
-                  loading="lazy"
-                  className="w-full object-contain"
-                />
-              </div>
+              {it.beforeImage && it.afterImage ? (
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="overflow-hidden border border-border relative">
+                    <img
+                      src={it.beforeImage}
+                      alt={`${it.name} önce fotoğrafı`}
+                      loading="lazy"
+                      className="w-full object-cover"
+                      style={{ aspectRatio: "3/4" }}
+                    />
+                    <div className="absolute bottom-0 left-0 right-0 py-1.5 text-center text-xs font-semibold tracking-widest uppercase" style={{ background: "rgba(0,0,0,0.65)", color: "rgba(255,255,255,0.7)" }}>
+                      Önce
+                    </div>
+                  </div>
+                  <div className="overflow-hidden border border-border relative">
+                    <img
+                      src={it.afterImage}
+                      alt={`${it.name} sonra fotoğrafı`}
+                      loading="lazy"
+                      className="w-full object-cover"
+                      style={{ aspectRatio: "3/4" }}
+                    />
+                    <div className="absolute bottom-0 left-0 right-0 py-1.5 text-center text-xs font-semibold tracking-widest uppercase" style={{ background: "rgba(212,160,23,0.75)", color: "#0A0A0A" }}>
+                      Sonra
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="overflow-hidden border border-border">
+                  <img
+                    src={it.image}
+                    alt={`${it.name} önce ve sonra fotoğrafı`}
+                    loading="lazy"
+                    className="w-full object-contain"
+                  />
+                </div>
+              )}
 
               {it.note && (
                 <p className="mt-5 text-sm text-muted-foreground italic">"{it.note}"</p>
