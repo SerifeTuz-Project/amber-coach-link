@@ -6,6 +6,10 @@ import transform4 from "@/assets/transformations/transform-4.jpg.asset.json";
 import transform5 from "@/assets/transformations/transform-5.jpg.asset.json";
 import transform6Before from "@/assets/transformations/transform-6-before.jpg.asset.json";
 import transform6After from "@/assets/transformations/transform-6-after.jpg.asset.json";
+import transform7BeforeFront from "@/assets/transformations/transform-7-before-front.jpg.asset.json";
+import transform7BeforeBack from "@/assets/transformations/transform-7-before-back.jpg.asset.json";
+import transform7AfterFront from "@/assets/transformations/transform-7-after-front.jpg.asset.json";
+import transform7AfterBack from "@/assets/transformations/transform-7-after-back.jpg.asset.json";
 
 const WA_URL =
   "https://wa.me/905061511150?text=Merhaba%2C%20ücretsiz%2030%20dakikalık%20deneme%20dersi%20hakkında%20bilgi%20almak%20istiyorum.";
@@ -40,6 +44,10 @@ type Item = {
   image?: string;
   beforeImage?: string;
   afterImage?: string;
+  beforeFront?: string;
+  beforeBack?: string;
+  afterFront?: string;
+  afterBack?: string;
   note?: string;
 };
 
@@ -51,6 +59,16 @@ const items: Item[] = [
     beforeImage: transform6Before.url,
     afterImage: transform6After.url,
     note: "2 ayda 10 kilo. Disiplin ve doğru programla gerçek sonuçlar.",
+  },
+  {
+    name: "Erkek Danışan",
+    duration: "16 hafta",
+    result: "Yağ kaybı & kas tanımı",
+    beforeFront: transform7BeforeFront.url,
+    beforeBack: transform7BeforeBack.url,
+    afterFront: transform7AfterFront.url,
+    afterBack: transform7AfterBack.url,
+    note: "Vücut kompozisyonu tamamen değişti. Ön ve arka görünüm.",
   },
   {
     name: "Mert A.",
@@ -127,7 +145,32 @@ function Transformations() {
                 <div className="eyebrow text-gold-bright">{it.result}</div>
               </div>
 
-              {it.beforeImage && it.afterImage ? (
+              {it.beforeFront && it.afterFront ? (
+                <div className="flex flex-col gap-2">
+                  <div className="grid grid-cols-2 gap-1 text-center text-xs font-semibold tracking-widest uppercase">
+                    <div style={{ color: "rgba(255,255,255,0.5)" }}>Önce</div>
+                    <div style={{ color: "#D4A017" }}>Sonra</div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="flex flex-col gap-2">
+                      <div className="overflow-hidden border border-border">
+                        <img src={it.beforeFront} alt="Önce ön" loading="lazy" className="w-full object-cover" style={{ aspectRatio: "3/4" }} />
+                      </div>
+                      <div className="overflow-hidden border border-border">
+                        <img src={it.beforeBack} alt="Önce arka" loading="lazy" className="w-full object-cover" style={{ aspectRatio: "3/4" }} />
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <div className="overflow-hidden border border-border" style={{ borderColor: "rgba(212,160,23,0.4)" }}>
+                        <img src={it.afterFront} alt="Sonra ön" loading="lazy" className="w-full object-cover" style={{ aspectRatio: "3/4" }} />
+                      </div>
+                      <div className="overflow-hidden border border-border" style={{ borderColor: "rgba(212,160,23,0.4)" }}>
+                        <img src={it.afterBack} alt="Sonra arka" loading="lazy" className="w-full object-cover" style={{ aspectRatio: "3/4" }} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : it.beforeImage && it.afterImage ? (
                 <div className="grid grid-cols-2 gap-3">
                   <div className="overflow-hidden border border-border relative">
                     <img
