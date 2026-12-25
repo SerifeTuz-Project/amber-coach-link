@@ -62,13 +62,13 @@ const items: Item[] = [
   },
   {
     name: "Erkek Danışan",
-    duration: "16 hafta",
-    result: "Yağ kaybı & kas tanımı",
+    duration: "2 ay",
+    result: "+4 kg kas kütlesi",
     beforeFront: transform7BeforeFront.url,
     beforeBack: transform7BeforeBack.url,
     afterFront: transform7AfterFront.url,
     afterBack: transform7AfterBack.url,
-    note: "Vücut kompozisyonu tamamen değişti. Ön ve arka görünüm.",
+    note: "2 ayda +4 kg kas kütlesi. Doğru beslenme ve program ile görünür fark.",
   },
   {
     name: "Mert A.",
