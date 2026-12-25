@@ -10,6 +10,10 @@ import transform7BeforeFront from "@/assets/transformations/transform-7-before-f
 import transform7BeforeBack from "@/assets/transformations/transform-7-before-back.jpg.asset.json";
 import transform7AfterFront from "@/assets/transformations/transform-7-after-front.jpg.asset.json";
 import transform7AfterBack from "@/assets/transformations/transform-7-after-back.jpg.asset.json";
+import transform8BeforeFront from "@/assets/transformations/transform-8-before-front.jpg.asset.json";
+import transform8BeforeBack from "@/assets/transformations/transform-8-before-back.jpg.asset.json";
+import transform8AfterFront from "@/assets/transformations/transform-8-after-front.jpg.asset.json";
+import transform8AfterBack from "@/assets/transformations/transform-8-after-back.jpg.asset.json";
 
 const WA_URL =
   "https://wa.me/905061511150?text=Merhaba%2C%20ücretsiz%2030%20dakikalık%20deneme%20dersi%20hakkında%20bilgi%20almak%20istiyorum.";
@@ -59,6 +63,16 @@ const items: Item[] = [
     beforeImage: transform6Before.url,
     afterImage: transform6After.url,
     note: "2 ayda 10 kilo. Disiplin ve doğru programla gerçek sonuçlar.",
+  },
+  {
+    name: "Erkek Danışan",
+    duration: "4 ay",
+    result: "+5 kg kas kütlesi",
+    beforeFront: transform8BeforeFront.url,
+    beforeBack: transform8BeforeBack.url,
+    afterFront: transform8AfterFront.url,
+    afterBack: transform8AfterBack.url,
+    note: "4 ayda +5 kg kas kütlesi. Disiplinli antrenman ve beslenme programıyla etkileyici dönüşüm.",
   },
   {
     name: "Erkek Danışan",
