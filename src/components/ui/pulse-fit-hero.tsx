@@ -211,7 +211,7 @@ export function PulseFitHero({
                 line1={titleLine1}
                 line2={titleLine2}
                 className="font-display"
-                style={{ fontSize: "clamp(48px, 8vw, 96px)", lineHeight: "0.95" }}
+                style={{ fontSize: "min(11vw, clamp(48px, 8vw, 96px))", lineHeight: "1" }}
               />
             ) : (
               <h1

@@ -19,7 +19,7 @@ export function StaggeredFadeTwoLine({
 }: StaggeredFadeTwoLineProps) {
   return (
     <h1 className={className} style={style}>
-      <span className="block" style={{ color: line1Color }}>
+      <span className="block whitespace-nowrap" style={{ color: line1Color }}>
         {line1.split("").map((char, i) => (
           <span
             key={i}
@@ -34,7 +34,7 @@ export function StaggeredFadeTwoLine({
           </span>
         ))}
       </span>
-      <span style={{ color: line2Color }}>
+      <span className="block whitespace-nowrap" style={{ color: line2Color }}>
         {line2.split("").map((char, i) => (
           <span
             key={i}
